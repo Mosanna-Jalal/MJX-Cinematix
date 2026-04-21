@@ -1,65 +1,86 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import { Clapperboard, Music2 } from "lucide-react";
+import { BollywoodBackdrop } from "@/components/BollywoodBackdrop";
+import { MusicLibrary } from "@/components/MusicLibrary";
+import { PartsSequence } from "@/components/PartsSequence";
+import { ProjectPersistence } from "@/components/ProjectPersistence";
+import { VideoToAudio } from "@/components/VideoToAudio";
+import { useSkitStore } from "@/lib/store";
 
 export default function Home() {
+  const musicCount = useSkitStore((s) => s.musics.length);
+  const sceneCount = useSkitStore((s) => s.parts.length);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="relative flex-1 overflow-hidden">
+      <BollywoodBackdrop />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-4 md:px-8 md:py-6">
+        <motion.header
+          initial={{ opacity: 0, y: -18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="sticky top-2 z-30 mb-4"
+        >
+          <div className="rounded-full border border-gold/35 bg-black/40 backdrop-blur-md px-3 py-2 md:px-4 md:py-2.5 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-gold/70">Studio Console</p>
+              <h1 className="font-display text-lg md:text-xl gold-text leading-none mt-0.5 truncate">
+                MJX Cinematix Studio
+              </h1>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-black/35 px-2.5 py-1 text-[11px] text-cream/90">
+                <Music2 size={12} className="text-gold-bright" />
+                {musicCount}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-black/35 px-2.5 py-1 text-[11px] text-cream/90">
+                <Clapperboard size={12} className="text-saffron" />
+                {sceneCount}
+              </span>
+            </div>
+          </div>
+        </motion.header>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.2 }}
+          className="mb-6"
+        >
+          <ProjectPersistence />
+        </motion.div>
+
+        <div className="grid grid-cols-1 xl:grid-cols-[380px_1fr] gap-6">
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="space-y-6"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <MusicLibrary />
+            <VideoToAudio />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
           >
-            Documentation
-          </a>
+            <PartsSequence />
+          </motion.div>
         </div>
-      </main>
-    </div>
+
+        <footer className="mt-10 rounded-xl border border-gold/25 bg-black/25 px-4 py-3 text-sm text-cream/85">
+          <p className="text-center">Designed and developed by Mosanna Jalal</p>
+          <div className="mt-1 flex items-center justify-between gap-3 text-xs text-gold/90">
+            <span>MJX Web Studio</span>
+            <span>MJX Cinematix Studio</span>
+          </div>
+        </footer>
+      </div>
+    </main>
   );
 }

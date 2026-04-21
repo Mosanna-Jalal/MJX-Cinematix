@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #fff5e1;
+  --bg-deep: #2a0a14;
+  --maroon: #8b1e3f;
+  --maroon-deep: #5c0f28;
+  --gold: #d4a017;
+  --gold-bright: #f5c518;
+  --saffron: #ff9933;
+  --henna: #b5651d;
+  --indigo: #3d2c5e;
+  --cream: #fff8e7;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-deep: var(--bg-deep);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-saffron: var(--saffron);
+  --color-henna: var(--henna);
+  --color-indigo: var(--indigo);
+  --color-cream: var(--cream);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(ellipse at top, #3d1020 0%, #1a0509 60%, #0c0306 100%);
+  color: var(--cream);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.01em;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #ffe082 0%, #f5c518 40%, #d4a017 70%, #8a6a0e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.gold-border {
+  border: 1px solid rgba(245, 197, 24, 0.5);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 224, 130, 0.15),
+    0 0 0 1px rgba(139, 30, 63, 0.4),
+    0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.card-bollywood {
+  background:
+    radial-gradient(1200px 200px at 50% -30%, rgba(245, 197, 24, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(139, 30, 63, 0.85) 0%, rgba(61, 16, 32, 0.9) 100%);
+  backdrop-filter: blur(6px);
+}
+
+.paisley-bg {
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(245, 197, 24, 0.08) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 70%, rgba(255, 153, 51, 0.08) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 50%, rgba(245, 197, 24, 0.05) 0 1px, transparent 2px);
+  background-size: 140px 140px, 180px 180px, 60px 60px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 197, 24, 0) 0%,
+    rgba(245, 197, 24, 0.25) 50%,
+    rgba(245, 197, 24, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes marigoldSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.marigold {
+  animation: marigoldSpin 40s linear infinite;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--gold-bright);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--maroon-deep);
+}
+
+/* Radix slider styling helpers */
+.slider-root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  width: 100%;
+  height: 28px;
+}
+.slider-track {
+  position: relative;
+  flex-grow: 1;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 245, 225, 0.15);
+  overflow: hidden;
+}
+.slider-range {
+  position: absolute;
+  height: 100%;
+  background: linear-gradient(90deg, var(--saffron), var(--gold-bright));
+  border-radius: 9999px;
+}
+.slider-thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #fff3b0, var(--gold));
+  box-shadow: 0 0 0 2px var(--maroon-deep), 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+.slider-thumb:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold), var(--henna));
+  border-radius: 6px;
 }
