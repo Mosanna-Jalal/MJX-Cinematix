@@ -192,13 +192,13 @@ export function ProjectPersistence() {
   };
 
   return (
-    <section className="card-bollywood gold-border rounded-2xl p-4 md:p-5">
-      <div className="flex flex-wrap items-center gap-2">
+    <section className="card-bollywood gold-border rounded-2xl p-3 sm:p-4 md:p-5">
+      <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2">
         <button
           type="button"
           onClick={handleExport}
           disabled={busy !== null}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep disabled:opacity-55"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep disabled:opacity-55"
         >
           {busy === "export" ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
           Export JSON
@@ -208,7 +208,7 @@ export function ProjectPersistence() {
           type="button"
           onClick={() => importRef.current?.click()}
           disabled={busy !== null}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition disabled:opacity-55"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition disabled:opacity-55"
         >
           {busy === "import" ? <Loader2 size={15} className="animate-spin" /> : <FolderUp size={15} />}
           Import JSON
@@ -229,7 +229,7 @@ export function ProjectPersistence() {
           type="button"
           onClick={handleClear}
           disabled={busy !== null}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold bg-black/30 border border-saffron/50 text-saffron hover:bg-black/45 transition disabled:opacity-55"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-black/30 border border-saffron/50 text-saffron hover:bg-black/45 transition disabled:opacity-55"
         >
           {busy === "clear" ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
           Clear

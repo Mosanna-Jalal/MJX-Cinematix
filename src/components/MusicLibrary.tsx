@@ -179,17 +179,17 @@ export function MusicLibrary() {
   };
 
   return (
-    <section className="card-bollywood gold-border rounded-2xl p-5">
-      <header className="flex items-center justify-between mb-4">
+    <section className="card-bollywood gold-border rounded-2xl p-3 sm:p-5">
+      <header className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
         <div className="flex items-center gap-2">
           <MusicIcon className="text-gold-bright" size={20} />
-          <h2 className="font-display text-2xl gold-text">Music Library</h2>
+          <h2 className="font-display text-xl sm:text-2xl gold-text">Music Library</h2>
         </div>
         <button
           onClick={() => inputRef.current?.click()}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 rounded-full",
-            "bg-gradient-to-b from-gold-bright to-gold text-maroon-deep font-semibold",
+            "flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm",
+            "bg-gradient-to-b from-gold-bright to-gold text-maroon-deep font-semibold whitespace-nowrap",
             "shadow-md hover:brightness-110 transition",
           )}
         >
@@ -214,18 +214,18 @@ export function MusicLibrary() {
           No tracks yet. Upload an audio file — or convert a video in the panel below.
         </p>
       ) : (
-        <ul className="space-y-2 max-h-72 overflow-y-auto pr-1">
+        <ul className="space-y-2 max-h-72 sm:max-h-80 overflow-y-auto pr-1">
           {musics.map((m) => (
             <li
               key={m.id}
               className="bg-black/30 rounded-lg px-3 py-2 border border-gold/20 space-y-2"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <MusicIcon size={16} className="text-saffron shrink-0" />
                 <input
                   value={m.name}
                   onChange={(e) => renameMusic(m.id, e.target.value)}
-                  className="flex-1 bg-transparent outline-none text-cream text-sm min-w-0"
+                  className="flex-1 bg-transparent outline-none text-cream text-xs sm:text-sm min-w-0"
                 />
                 <span className="text-xs text-gold/70 tabular-nums">
                   {formatTime(m.duration)}
@@ -239,11 +239,11 @@ export function MusicLibrary() {
                 </button>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handlePlayPause(m.id, m.url, m.duration)}
-                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] sm:text-[11px] font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep"
                 >
                   {activeMusicId === m.id && isPlaying ? <Pause size={13} /> : <Play size={13} />}
                   {activeMusicId === m.id && isPlaying
@@ -255,12 +255,12 @@ export function MusicLibrary() {
                 <button
                   type="button"
                   onClick={() => handlePlayFromStart(m.id, m.url)}
-                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] sm:text-[11px] font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition"
                 >
                   <RotateCcw size={12} />
                   Start
                 </button>
-                <span className="ml-auto text-[11px] tabular-nums text-cream/75">
+                <span className="ml-auto text-[10px] sm:text-[11px] tabular-nums text-cream/75">
                   {formatTime(getTrackPosition(m.id))}
                 </span>
               </div>

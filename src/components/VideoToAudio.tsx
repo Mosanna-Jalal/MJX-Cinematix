@@ -106,13 +106,13 @@ export function VideoToAudio() {
   };
 
   return (
-    <section className="card-bollywood gold-border rounded-2xl p-5">
-      <header className="flex items-center gap-2 mb-3">
+    <section className="card-bollywood gold-border rounded-2xl p-3 sm:p-5">
+      <header className="flex items-center gap-2 mb-2 sm:mb-3">
         <Clapperboard size={20} className="text-gold-bright" />
-        <h2 className="font-display text-2xl gold-text">Video to Audio</h2>
+        <h2 className="font-display text-xl sm:text-2xl gold-text">Video to Audio</h2>
       </header>
 
-      <p className="text-sm text-cream/70 mb-4">
+      <p className="text-xs sm:text-sm text-cream/70 mb-3 sm:mb-4">
         Convert video dialogue or background clips into reusable track files.
       </p>
 
@@ -123,7 +123,7 @@ export function VideoToAudio() {
             type="file"
             accept="video/*"
             onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
-            className="mt-1 block w-full rounded-lg bg-black/30 border border-gold/25 px-3 py-2 text-sm outline-none file:mr-3 file:rounded-md file:border-0 file:bg-gold file:px-3 file:py-1 file:text-maroon-deep file:font-semibold"
+            className="mt-1 block w-full rounded-lg bg-black/30 border border-gold/25 px-3 py-2 text-xs sm:text-sm outline-none file:mr-2 sm:file:mr-3 file:rounded-md file:border-0 file:bg-gold file:px-2.5 sm:file:px-3 file:py-1 file:text-maroon-deep file:font-semibold"
           />
         </label>
 
@@ -132,7 +132,7 @@ export function VideoToAudio() {
           <select
             value={format}
             onChange={(e) => setFormat(e.target.value as OutputFormat)}
-            className="mt-1 w-full rounded-lg bg-black/30 border border-gold/25 px-3 py-2 text-sm outline-none focus:border-gold-bright"
+            className="mt-1 w-full rounded-lg bg-black/30 border border-gold/25 px-3 py-2 text-xs sm:text-sm outline-none focus:border-gold-bright"
           >
             <option value="mp3" className="bg-maroon-deep">
               MP3 (small size)
@@ -147,7 +147,7 @@ export function VideoToAudio() {
           type="button"
           disabled={!selectedFile || isBusy}
           onClick={convert}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-110 transition"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-110 transition"
         >
           {isBusy ? <Loader2 className="animate-spin" size={15} /> : <Sparkles size={15} />}
           {isBusy ? "Converting..." : isReady ? "Convert Now" : "Load & Convert"}

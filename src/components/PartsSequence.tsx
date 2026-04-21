@@ -91,7 +91,7 @@ function PartCard({
       layout
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl card-bollywood gold-border p-3"
+      className="rounded-xl card-bollywood gold-border p-2.5 sm:p-3"
     >
       <div className="flex items-start gap-2">
         <button
@@ -105,12 +105,12 @@ function PartCard({
         </button>
 
         <div className="flex-1 min-w-0 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="grid grid-cols-[1fr_auto] items-center gap-2">
             <input
               value={part.title}
               onChange={(e) => updatePart(part.id, { title: e.target.value })}
               placeholder="Scene title"
-              className="w-full max-w-[360px] rounded-md border border-transparent bg-black/20 px-2 py-0.5 font-display text-lg text-gold-bright outline-none transition focus:border-gold/60 focus:bg-black/30"
+              className="w-full rounded-md border border-transparent bg-black/20 px-2 py-0.5 font-display text-base sm:text-lg text-gold-bright outline-none transition focus:border-gold/60 focus:bg-black/30"
             />
             <button
               type="button"
@@ -127,16 +127,16 @@ function PartCard({
             onChange={(e) => updatePart(part.id, { notes: e.target.value })}
             placeholder="Director notes, dialogues, action cues..."
             rows={1}
-            className="w-full rounded-lg bg-black/30 border border-gold/20 px-2.5 py-1.5 text-xs text-cream/90 outline-none focus:border-gold-bright resize-y"
+            className="w-full rounded-lg bg-black/30 border border-gold/20 px-2.5 py-1.5 text-[11px] sm:text-xs text-cream/90 outline-none focus:border-gold-bright resize-y"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-start sm:items-center">
             <label className="space-y-1">
-              <span className="text-xs text-cream/70">Music</span>
+              <span className="text-[11px] sm:text-xs text-cream/70">Music</span>
               <select
                 value={part.musicId ?? ""}
                 onChange={(e) => assignMusic(part.id, e.target.value || null)}
-                className="w-full rounded-lg bg-black/30 border border-gold/25 px-2.5 py-1.5 text-xs outline-none focus:border-gold-bright"
+                className="w-full rounded-lg bg-black/30 border border-gold/25 px-2.5 py-1.5 text-[11px] sm:text-xs outline-none focus:border-gold-bright"
               >
                 <option value="">No music assigned</option>
                 {musics.map((music) => (
@@ -148,10 +148,10 @@ function PartCard({
             </label>
 
             <div className="space-y-1">
-              <span className="block text-xs text-cream/70">Trim</span>
+              <span className="block text-[11px] sm:text-xs text-cream/70">Trim</span>
               <div className="flex items-center gap-2">
                 <TrimDialog partId={part.id} />
-                <span className="text-xs tabular-nums text-gold/80 whitespace-nowrap">
+                <span className="text-[11px] sm:text-xs tabular-nums text-gold/80 whitespace-nowrap">
                   {cue ? `${formatTime(cue.start)} - ${formatTime(cue.end)}` : "--:--.--"}
                 </span>
               </div>
@@ -159,12 +159,12 @@ function PartCard({
           </div>
 
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => currentMusic && onPlayPause(part, currentMusic)}
                 disabled={!currentMusic}
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] sm:text-[11px] font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isPlaying ? <Pause size={14} /> : <Play size={14} />}
                 {isPlaying ? "Pause Scene" : hasResumePoint ? "Resume Scene" : "Play Scene"}
@@ -173,12 +173,12 @@ function PartCard({
                 type="button"
                 onClick={() => currentMusic && onPlayFromStart(part, currentMusic)}
                 disabled={!currentMusic}
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] sm:text-[11px] font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <RotateCcw size={13} />
                 Play From Start
               </button>
-              <span className="text-[11px] tabular-nums text-cream/75">
+              <span className="text-[10px] sm:text-[11px] tabular-nums text-cream/75 ml-auto">
                 {cue ? formatTime(currentPosition) : "--:--.--"}
               </span>
             </div>
@@ -191,16 +191,16 @@ function PartCard({
           </div>
 
           {currentMusic ? (
-            <p className="text-[11px] text-cream/65 truncate">
+            <p className="text-[10px] sm:text-[11px] text-cream/65 truncate">
               Track: <span className="text-gold/90">{currentMusic.name}</span>
             </p>
           ) : null}
 
-          <div className="flex justify-end">
+          <div className="flex justify-end sm:justify-end">
             <button
               type="button"
               onClick={() => onInsertBelow(part.id)}
-              className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] sm:text-[11px] font-semibold bg-cream/12 border border-cream/30 hover:bg-cream/18 transition"
             >
               <Plus size={12} />
               Add Below
@@ -401,16 +401,16 @@ export function PartsSequence() {
   };
 
   return (
-    <section className="rounded-2xl card-bollywood gold-border p-4">
-      <header className="flex items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 className="font-display text-2xl gold-text">Scenes Timeline</h2>
-          <p className="text-sm text-cream/65">Drag cards to reorder skit flow</p>
+    <section className="rounded-2xl card-bollywood gold-border p-3 sm:p-4">
+      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3 sm:mb-4">
+        <div className="min-w-0">
+          <h2 className="font-display text-xl sm:text-2xl gold-text">Scenes Timeline</h2>
+          <p className="text-xs sm:text-sm text-cream/65">Drag cards to reorder skit flow</p>
         </div>
         <button
           type="button"
           onClick={() => addPart()}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-semibold text-sm bg-gradient-to-b from-gold-bright to-gold text-maroon-deep hover:brightness-110 transition"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full px-4 py-1.5 sm:py-2 font-semibold text-xs sm:text-sm bg-gradient-to-b from-gold-bright to-gold text-maroon-deep hover:brightness-110 transition"
         >
           <Plus size={15} />
           Add Scene
@@ -423,7 +423,7 @@ export function PartsSequence() {
           <button
             type="button"
             onClick={() => addPart("Opening Scene")}
-            className="mt-3 rounded-full px-4 py-2 text-sm font-semibold bg-cream/10 border border-cream/30 hover:bg-cream/15 transition"
+            className="mt-3 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-cream/10 border border-cream/30 hover:bg-cream/15 transition"
           >
             Create First Scene
           </button>
@@ -452,7 +452,7 @@ export function PartsSequence() {
                 <button
                   type="button"
                   onClick={() => addPart()}
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep hover:brightness-110 transition"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep hover:brightness-110 transition"
                 >
                   <Plus size={14} />
                   Add Scene

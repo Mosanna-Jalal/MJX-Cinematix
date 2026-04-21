@@ -184,11 +184,11 @@ export function TrimDialog({ partId, className }: TrimDialogProps) {
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-2xl card-bollywood gold-border p-5 md:p-6">
-          <Dialog.Title className="font-display text-2xl gold-text">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[95vw] max-w-2xl max-h-[92vh] overflow-y-auto -translate-x-1/2 -translate-y-1/2 rounded-2xl card-bollywood gold-border p-4 sm:p-5 md:p-6">
+          <Dialog.Title className="font-display text-xl sm:text-2xl gold-text">
             Trim Cue
           </Dialog.Title>
-          <Dialog.Description className="mt-1 text-sm text-cream/70">
+          <Dialog.Description className="mt-1 text-xs sm:text-sm text-cream/70">
             Set exact start and end time for this scene&apos;s audio cue.
           </Dialog.Description>
 
@@ -226,7 +226,7 @@ export function TrimDialog({ partId, className }: TrimDialogProps) {
                 </Slider.Root>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="space-y-1">
                   <span className="text-xs text-cream/75">Start (mm:ss.cc)</span>
                   <input
@@ -248,7 +248,7 @@ export function TrimDialog({ partId, className }: TrimDialogProps) {
               </div>
 
               <audio ref={audioRef} src={selectedMusic?.url} preload="metadata" />
-              <div className="flex flex-wrap gap-2 justify-between">
+              <div className="flex flex-col sm:flex-row gap-2 sm:justify-between">
                 <button
                   type="button"
                   onClick={handlePreview}
@@ -263,11 +263,11 @@ export function TrimDialog({ partId, className }: TrimDialogProps) {
                   {isPlaying ? <Pause size={15} /> : <Play size={15} />}
                   {isPlaying ? "Pause" : "Preview"}
                 </button>
-                <div className="flex gap-2">
+                <div className="flex gap-2 sm:justify-end">
                   <Dialog.Close asChild>
                     <button
                       type="button"
-                      className="rounded-full px-4 py-2 text-sm bg-black/30 border border-cream/20 hover:bg-black/45 transition"
+                      className="flex-1 sm:flex-none rounded-full px-4 py-2 text-sm bg-black/30 border border-cream/20 hover:bg-black/45 transition"
                     >
                       Cancel
                     </button>
@@ -275,7 +275,7 @@ export function TrimDialog({ partId, className }: TrimDialogProps) {
                   <button
                     type="button"
                     onClick={handleSave}
-                    className="rounded-full px-4 py-2 text-sm font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep hover:brightness-110 transition"
+                    className="flex-1 sm:flex-none rounded-full px-4 py-2 text-sm font-semibold bg-gradient-to-b from-gold-bright to-gold text-maroon-deep hover:brightness-110 transition"
                   >
                     Save Trim
                   </button>
